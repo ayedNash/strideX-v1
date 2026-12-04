@@ -1,0 +1,255 @@
+﻿.sx-showroom {
+  color: #f8fafc;
+  background: #0b1016;
+  padding: clamp(3.5rem, 7vw, 7rem) 0;
+  scroll-margin-top: 5rem;
+}
+.sx-shell {
+  width: min(1280px, 90%);
+  margin: auto;
+}
+.sx-heading {
+  margin-bottom: 2rem;
+}
+.sx-heading > p,
+.sx-stage-top > span,
+.sx-controlbar label span {
+  color: #62d8e9;
+  font:
+    500 0.78rem/1.5 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.sx-heading > p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.7rem;
+}
+.sx-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.3vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  max-width: 19ch;
+}
+.sx-view-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr);
+  border: 1px solid #29333d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sx-stage {
+  background: radial-gradient(ellipse at 50% 60%, #13252e, #080d12 75%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sx-stage:fullscreen {
+  width: 100%;
+  height: 100%;
+  background-color: #080d12;
+}
+.sx-stage-top,
+.sx-controlbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.9rem;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.sx-stage-top {
+  min-height: 50px;
+  border-bottom: 1px solid #ffffff12;
+}
+.sx-display {
+  position: relative;
+  min-height: 300px;
+  flex: 1;
+  isolation: isolate;
+}
+.sx-canvas,
+.sx-poster {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sx-poster {
+  object-fit: contain;
+  background: #080c11;
+}
+.sx-canvas:not(.sx-touch) canvas,
+.sx-canvas:not(.sx-touch) > div,
+.sx-canvas:not(.sx-touch) > div > div {
+  touch-action: pan-y !important;
+}
+.sx-canvas canvas {
+  outline-offset: -4px;
+}
+.sx-activate {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: min(90%, 30rem);
+}
+.sx-activate p,
+.sx-load,
+.sx-loading {
+  background: #081016ef;
+  color: #dcebf0;
+  font-size: 0.95rem;
+  padding: 0.65rem;
+}
+.sx-loading {
+  position: absolute;
+  inset: 45% auto auto 30%;
+}
+.sx-stage button,
+.sx-inspect button,
+.sx-controlbar select {
+  color: #dbe5e9;
+  border: 1px solid #36434e;
+  border-radius: 5px;
+  background: #101922;
+  cursor: pointer;
+  min-height: 42px;
+}
+.sx-stage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+}
+.sx-stage button:hover,
+.sx-inspect button:hover,
+.sx-stage button[aria-pressed='true'],
+.sx-inspect button[aria-pressed='true'] {
+  border-color: #60d5e4;
+  color: #81f0ff;
+  background: #12313b;
+}
+.sx-stage button.sx-open {
+  padding: 0.65rem 1.15rem;
+  gap: 0.6rem;
+  background: #abf3ff;
+  color: #07171d;
+  border-color: #abf3ff;
+  font-weight: 650;
+}
+.sx-controlbar {
+  border-top: 1px solid #29343c;
+}
+.sx-controlbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sx-controlbar select {
+  padding: 0.45rem 0.65rem;
+}
+.sx-tools {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.sx-tools svg {
+  width: 16px;
+  height: 16px;
+}
+.sx-stage .sx-pin {
+  border-radius: 100%;
+  background: #101c25dc;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  min-height: 27px;
+  font: 600 0.8rem monospace;
+  border: 1px solid #c8e7f0;
+}
+.sx-stage .sx-pin[aria-pressed='true'] {
+  background: #90f3ff;
+  color: #051218;
+}
+.sx-instruction {
+  margin: 0 0.9rem 0.8rem;
+  color: #a7b6c0;
+  font-size: 0.85rem;
+}
+.sx-inspect {
+  background: #10171f;
+  padding: clamp(1.25rem, 3vw, 2.3rem);
+  border-left: 1px solid #29343c;
+}
+.sx-inspect > svg {
+  color: #5cd4e6;
+}
+.sx-inspect h3 {
+  font-size: 1.5rem;
+  margin: 0.7rem 0 1.3rem;
+  letter-spacing: -0.04em;
+}
+.sx-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.sx-parts button {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9rem;
+}
+.sx-part-detail {
+  border-top: 1px solid #2b3640;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  min-height: 8rem;
+}
+.sx-part-detail h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.12rem;
+}
+.sx-part-detail p {
+  margin: 0;
+  color: #afbbc6;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@media (max-width: 780px) {
+  .sx-view-layout {
+    grid-template-columns: 1fr;
+  }
+  .sx-inspect {
+    border-left: 0;
+    border-top: 1px solid #29343c;
+  }
+  .sx-display {
+    min-height: clamp(230px, 60vw, 400px);
+  }
+  .sx-part-detail {
+    min-height: 6rem;
+  }
+  .sx-shell {
+    width: 90%;
+  }
+  .sx-heading {
+    margin-bottom: 1.4rem;
+  }
+}
+.sx-pins {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sx-pins .sx-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  visibility: hidden;
+}

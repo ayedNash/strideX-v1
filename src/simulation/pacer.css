@@ -1,0 +1,395 @@
+.sx-pacer {
+  --pc: #00d4ff;
+  --pcline: #2a353e;
+  --pcsub: #a8b6c0;
+  scroll-margin-top: 90px;
+  background: #090e13;
+  color: #f8fafc;
+  padding: clamp(56px, 8vw, 112px) max(5vw, 20px);
+}
+.sx-pacer-inner {
+  max-width: 1280px;
+  margin: auto;
+}
+.sx-pacer header {
+  margin-bottom: 28px;
+}
+.sx-pacer header p {
+  max-width: 680px;
+  margin: 12px 0 0;
+  color: var(--pcsub);
+  line-height: 1.6;
+}
+.sx-pacer header .sx-pacer-kicker {
+  font:
+    600 0.78rem/1.5 'IBM Plex Mono',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--pc);
+  margin: 0 0 10px;
+}
+.sx-pacer h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.sx-pacer-console {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.42fr);
+  border: 1px solid var(--pcline);
+  background: #0d151b;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.sx-pacer h3 {
+  font-size: 1.14rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.35;
+  margin: 0;
+}
+.sx-pacer button,
+.sx-pacer select {
+  font: inherit;
+  cursor: pointer;
+}
+.sx-pacer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.sx-pacer button:focus-visible,
+.sx-pacer input:focus-visible,
+.sx-pacer select:focus-visible {
+  outline: 2px solid var(--pc);
+  outline-offset: 3px;
+}
+.sx-pacer-controls {
+  padding: clamp(20px, 2.6vw, 36px);
+  border-right: 1px solid var(--pcline);
+}
+.sx-pacer-sports {
+  margin-top: 20px;
+  display: flex;
+  border: 1px solid #34434d;
+  border-radius: 4px;
+  padding: 3px;
+  gap: 3px;
+  background: #0a1117;
+}
+.sx-pacer-sports button {
+  flex: 1;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pcsub);
+}
+.sx-pacer-sports button[aria-pressed='true'] {
+  color: var(--pc);
+  background: #112b34;
+  border-color: #245363;
+}
+.sx-pacer-sport-copy {
+  color: var(--pcsub);
+  line-height: 1.6;
+  font-size: 0.94rem;
+  margin: 14px 0 21px;
+}
+.sx-pacer-control-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: #e7edf0;
+}
+.sx-select-wrap {
+  position: relative;
+  margin: 7px 0 21px;
+}
+.sx-select-wrap select {
+  width: 100%;
+  border: 1px solid #3b4b57;
+  background: #0b1118;
+  color: #f8fafc;
+  border-radius: 3px;
+  padding: 11px 38px 11px 13px;
+  appearance: none;
+  min-height: 44px;
+}
+.sx-select-wrap svg {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--pcsub);
+}
+.sx-current-row,
+.sx-pacer-range-bounds {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sx-current-row span,
+.sx-pacer-range-bounds {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+}
+.sx-current-row span {
+  color: var(--pc);
+}
+.sx-pacer-range-bounds {
+  color: var(--pcsub);
+}
+.sx-pacer input[type='range'] {
+  width: 100%;
+  height: 32px;
+  cursor: pointer;
+  accent-color: var(--pc);
+  margin: 3px 0 0;
+}
+.sx-pacer-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 25px;
+}
+.sx-start {
+  flex: 1;
+  background: var(--pc);
+  color: #071116;
+  border: 1px solid var(--pc);
+}
+.sx-start:hover {
+  background: #68e5ff;
+}
+.sx-reset,
+.sx-hud-head button {
+  background: transparent;
+  color: #ecf3f7;
+  border: 1px solid #42535e;
+}
+.sx-reset {
+  width: 47px;
+}
+.sx-reset:hover,
+.sx-hud-head button:hover {
+  background: #21313a;
+}
+.sx-hud {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 95px;
+}
+.sx-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--pcline);
+}
+.sx-hud-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sx-hud-head h3 svg {
+  color: var(--pc);
+}
+.sx-hud-head button {
+  font-size: 0.82rem;
+  padding: 0 9px;
+}
+.sx-hud-road {
+  position: relative;
+  min-height: 230px;
+  flex: 1;
+  background-color: #253b45;
+  background-image:
+    linear-gradient(0deg, #030b11bb, transparent 40%, #02060988),
+    url('/images/road.webp'),
+    linear-gradient(145deg, #253942, #45616c 45%, #16252c 46%, #10252e);
+  background-size: cover;
+  background-position: center;
+}
+.sx-cycling .sx-hud-road {
+  background-position: center 62%;
+}
+.sx-hud-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 19px;
+  color: #e5fdff;
+  font-family: 'IBM Plex Mono', monospace;
+  text-shadow: 0 1px 5px #03080c;
+}
+.sx-hud-upper,
+.sx-hud-lower,
+.sx-feedback {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+.sx-hud-upper small,
+.sx-pacer-results small {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.sx-hud-upper strong {
+  display: block;
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.sx-hud-upper em,
+.sx-pacer-results em {
+  font-size: 0.82rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.sx-hud-upper span,
+.sx-hud-lower {
+  font-size: 0.8rem;
+}
+.sx-hud-route,
+.sx-hud-lower span,
+.sx-feedback span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sx-hud-route {
+  background: #0d1b24b3;
+  padding: 5px 7px;
+  border-radius: 3px;
+}
+.sx-hud-lower {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  bottom: 16px;
+}
+.sx-pacer-ghost {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: #7deeff;
+  background: #072631af;
+  border: 1px solid #5de4ffc4;
+  border-radius: 50%;
+  transition: transform 0.12s linear;
+}
+.sx-pacer-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 17px 18px 12px;
+  gap: 8px;
+}
+.sx-pacer-results small {
+  color: var(--pcsub);
+  font-size: 0.69rem;
+}
+.sx-pacer-results strong {
+  font-family: 'IBM Plex Mono', monospace;
+  display: block;
+  font-size: clamp(1rem, 1.7vw, 1.4rem);
+  font-variant-numeric: tabular-nums;
+}
+.sx-gap-track {
+  margin: 4px 20px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #32404c 0 4px,
+    transparent 4px 7px
+  );
+  position: relative;
+}
+.sx-gap-track i,
+.sx-gap-track b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.sx-gap-track i {
+  height: 13px;
+  width: 2px;
+  background: #c8d8df;
+}
+.sx-gap-track b {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #08262d;
+  border-radius: 50%;
+  background: var(--pc);
+  transition: left 0.12s linear;
+}
+.sx-feedback {
+  align-items: center;
+  padding: 9px 18px 15px;
+  font-size: 0.77rem;
+  color: var(--pcsub);
+}
+.sx-feedback [role='status'] {
+  color: var(--pc);
+  font-weight: 600;
+}
+.sx-pacer-note {
+  color: var(--pcsub);
+  font-size: 0.84rem;
+  margin: 13px 0 0;
+}
+@media (max-width: 760px) {
+  .sx-pacer-console {
+    grid-template-columns: 1fr;
+  }
+  .sx-pacer-controls {
+    border-right: 0;
+    border-bottom: 1px solid var(--pcline);
+  }
+  .sx-hud-road {
+    min-height: 260px;
+  }
+  .sx-pacer h3 {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-gap-track b,
+  .sx-pacer-ghost {
+    transition: none;
+  }
+}
+.sx-hud-pacing {
+  position: absolute;
+  top: calc(59% + 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e2fdff;
+  background: #081a22cc;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.sx-route-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.67); }
+.sx-hud-overlay { background:linear-gradient(180deg,#07101a80,transparent 44%,#07101a66); }
+.sx-hud-head { flex-wrap:wrap; gap:6px; }
+.sx-hud-head h3 { margin-right:auto; }
+

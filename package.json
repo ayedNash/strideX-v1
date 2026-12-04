@@ -1,0 +1,49 @@
+{
+  "name": "stridex-showroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "~0.180.0",
+    "@react-three/fiber": "^9.3.0",
+    "@react-three/drei": "10.7.7",
+    "motion": "^12.0.0",
+    "lucide-react": "^0.545.0",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/space-grotesk": "^5",
+    "@fontsource/ibm-plex-mono": "^5"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4",
+    "typescript": "~5.9.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "~0.180.0",
+    "vitest": "^4",
+    "@testing-library/react": "^16",
+    "@testing-library/user-event": "^14",
+    "@testing-library/jest-dom": "^6",
+    "jsdom": "^27",
+    "@playwright/test": "^1.56.0",
+    "eslint": "^9",
+    "@eslint/js": "^9",
+    "typescript-eslint": "^8",
+    "@axe-core/playwright": "^4",
+    "lighthouse": "^13",
+    "@types/node": "^24"
+  }
+}

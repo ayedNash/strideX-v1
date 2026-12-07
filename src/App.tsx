@@ -21,14 +21,17 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
+import Pitch from './Pitch'
 import { faq, features, nav, research, specs, team } from './data'
+
+const base = import.meta.env.BASE_URL
 const Viewer = lazy(() => import('./Viewer'))
 const Pacer = lazy(() => import('./Pacer'))
 const featureIcons = [ScanLine, Activity, AudioLines, Navigation, Radio, Bike]
 function Brand() {
   return (
     <a href="#overview" className="brand" aria-label="StrideX overview">
-      <img src="/favicon.svg" alt="" width="38" height="31" />
+      <img src={base + 'favicon.svg'} alt="" width="38" height="31" />
       <span>
         STRIDE<i>X</i>
       </span>
@@ -83,7 +86,7 @@ export function Navbar() {
               {label}
             </a>
           ))}
-          <a href="/app/">App Demo</a>
+          <a href={base + 'app/'}>App Demo</a>
         </nav>
         <a className="nav-cta" href="#showroom" onClick={() => setOpen(false)}>
           <Box size={16} />
@@ -143,6 +146,7 @@ function Hero() {
               <Box size={18} />
               View in 3D
             </a>
+            <a className="hero-pitch-link" href="#pitch">Watch pitch</a>
           </div>
         </m.div>
         <figure className="product-stage">
@@ -150,8 +154,8 @@ function Hero() {
           <div className="stage-image">
             <img
               alt="Concept rendering of graphite wraparound sports glasses with a cyan reflective shield lens"
-              src="/images/product/hero.webp"
-              srcSet="/images/product/hero-small.webp 720w, /images/product/hero.webp 1536w"
+              src={base + 'images/product/hero.webp'}
+              srcSet={base + 'images/product/hero-small.webp 720w, ' + base + 'images/product/hero.webp 1536w'}
               sizes="(max-width: 760px) 100vw, 59vw"
               fetchPriority="high"
             />
@@ -468,6 +472,7 @@ export default function App() {
         <Navbar />
         <main id="main">
           <Hero />
+          <Pitch />
           <Research />
           <Technology />
           <Suspense

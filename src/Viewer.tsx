@@ -188,7 +188,7 @@ export default function Viewer({ readout, brightness = 1 }: { readout?: string; 
                   <img
                     loading="lazy"
                     className="sx-poster"
-                    src="/images/product/hero.webp"
+                    src={import.meta.env.BASE_URL + 'images/product/hero.webp'}
                     alt="Concept illustration of wraparound sports glasses"
                   />
                   <div className="sx-activate">

@@ -66,5 +66,5 @@ export const views: Record<string, Coordinates> = {
 export const modelUrl = Object.keys(
   import.meta.glob('/public/models/stridex.glb', { query: '?url' }),
 ).length
-  ? '/models/stridex.glb'
+  ? import.meta.env.BASE_URL + 'models/stridex.glb'
   : undefined

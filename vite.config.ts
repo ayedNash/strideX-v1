@@ -3,11 +3,14 @@ import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 
 export default defineConfig(({ mode }) => {
-  const origin = loadEnv(mode, process.cwd()).VITE_SITE_URL
-  const url = origin ? new URL('/', origin).href : ''
+  const env = loadEnv(mode, process.cwd())
+  const base = env.VITE_SITE_BASE || '/'
+  const origin = env.VITE_SITE_URL
+  const url = origin ? new URL(base, origin).href : ''
   if (url && !url.startsWith('https://'))
     throw Error('VITE_SITE_URL must use HTTPS')
   return {
+    base,
     build: { rollupOptions: { input: ['index.html', 'app/index.html'] } },
     plugins: [
       react(),

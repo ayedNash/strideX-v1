@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test'
+import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 test('desktop navigation, controls and assets', async ({ page }) => {
   const errors: string[] = []
@@ -7,7 +7,7 @@ test('desktop navigation, controls and assets', async ({ page }) => {
     if (r.status() >= 400) errors.push(r.url())
   })
   await page.goto('/')
-  for (const link of await page.locator('.nav a[href^="#"],.actions a,.nav-cta').all()) {
+  for (const link of await page.locator('.nav a[href^="#"],.actions a[href^="#"],.nav-cta').all()) {
     const href = await link.getAttribute('href')
     await link.click()
     await expect(page.locator(href!)).toBeVisible()
@@ -37,6 +37,31 @@ test('desktop navigation, controls and assets', async ({ page }) => {
       .poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth))
       .toBeGreaterThan(0)
   }
+})
+
+test('pitch loads on demand and links to the companion demo', async ({ page }) => {
+  const mediaRequests: string[] = []
+  page.on('request', (request) => {
+    if (/\/pitch\/stridex\.(mp4|webm)$/.test(request.url())) mediaRequests.push(request.url())
+  })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Watch pitch' }).click()
+  const pitch = page.getByRole('region', { name: 'Watch the StrideX pitch' })
+  await expect(pitch).toBeVisible()
+  await expect(pitch.locator('video')).toHaveCount(0)
+  expect(mediaRequests).toHaveLength(0)
+
+  await pitch.getByRole('button', { name: /Play pitch/ }).press('Enter')
+  const video = pitch.locator('video')
+  await expect(video).toHaveAttribute('controls', '')
+  await expect(video.locator('track[kind="captions"]')).toHaveAttribute('srclang', 'en')
+  await expect.poll(
+    () => video.evaluate((element: HTMLVideoElement) => element.readyState),
+    { timeout: 15000 },
+  ).toBeGreaterThanOrEqual(1)
+  await expect(pitch.getByRole('link', { name: 'Try the Virtual Pacer' })).toHaveAttribute('href', '#pacer')
+  await pitch.getByRole('link', { name: 'Open the App Demo' }).click()
+  await expect(page).toHaveURL(/\/app\/$/)
 })
 test('automated accessibility scan', async ({ page, browserName }) => {
   test.skip(

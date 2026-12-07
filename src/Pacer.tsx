@@ -148,8 +148,8 @@ function RouteVideo({ sport, active, reset, rate }: {
   useEffect(() => {
     if (video.current) video.current.playbackRate = Math.max(0.65, Math.min(1.6, rate))
   }, [rate])
-  return failed ? null : <video ref={video} className="sx-route-video" src={'/routes/' + sport + '.mp4'}
-    poster={'/routes/' + sport + '.webp'} preload="none" muted loop playsInline aria-hidden="true"
+  return failed ? null : <video ref={video} className="sx-route-video" src={import.meta.env.BASE_URL + 'routes/' + sport + '.mp4'}
+    poster={import.meta.env.BASE_URL + 'routes/' + sport + '.webp'} preload="none" muted loop playsInline aria-hidden="true"
     onError={() => setFailed(true)} />
 }
 
